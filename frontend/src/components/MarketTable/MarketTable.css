@@ -1,0 +1,216 @@
+.market-table__scroll {
+  --row-height: 48px;
+  --w-symbol: 132px;
+  --w-company: 190px;
+  --w-ltp: 124px;
+
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  outline: none;
+}
+
+.market-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-table th,
+.market-table td {
+  height: var(--row-height);
+  padding: 0 16px;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.market-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.market-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 42px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort-button:hover,
+.market-table th[aria-sort] .sort-button {
+  color: var(--text);
+}
+
+.market-table .is-sticky {
+  position: sticky;
+  z-index: 1;
+}
+
+.market-table thead .is-sticky {
+  z-index: 3;
+}
+
+.market-table .col-symbol {
+  left: 0;
+  width: var(--w-symbol);
+  min-width: var(--w-symbol);
+  max-width: var(--w-symbol);
+}
+
+.market-table .col-company {
+  left: var(--w-symbol);
+  width: var(--w-company);
+  min-width: var(--w-company);
+  max-width: var(--w-company);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.market-table .col-ltp {
+  left: calc(var(--w-symbol) + var(--w-company));
+  width: var(--w-ltp);
+  min-width: var(--w-ltp);
+  max-width: var(--w-ltp);
+  box-shadow: 1px 0 0 var(--border), 6px 0 8px -6px rgba(15, 23, 42, 0.12);
+}
+
+.market-table thead .col-company {
+  color: var(--text-muted);
+}
+
+.market-table .col-symbol {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.market-table .is-right {
+  text-align: right;
+}
+
+.market-table tbody .is-strong {
+  font-weight: 700;
+}
+
+.market-table td:not(.is-sticky),
+.market-table thead th:not(.is-sticky) {
+  min-width: 112px;
+}
+
+.flash {
+  display: inline-block;
+  margin: 0 -6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.change {
+  font-weight: 500;
+}
+
+.market-table td.change--up {
+  color: var(--up);
+}
+
+.market-table td.change--down {
+  color: var(--down);
+}
+
+.change__arrow {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 9px;
+  transform: translateY(-1px);
+}
+
+.market-table__spacer td {
+  height: auto;
+  padding: 0;
+  border: 0;
+}
+
+.market-table__empty {
+  position: sticky;
+  left: 0;
+  margin: 0;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .market-table tbody tr:hover > * {
+    background: #fafbfd;
+  }
+}
+
+@media (max-width: 768px) {
+  .market-table__scroll {
+    --w-symbol: 120px;
+    --w-company: 150px;
+    --w-ltp: 110px;
+  }
+
+  .market-table th,
+  .market-table td {
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .market-table thead th {
+    font-size: 11px;
+  }
+
+  .market-table td:not(.is-sticky),
+  .market-table thead th:not(.is-sticky) {
+    min-width: 96px;
+  }
+}
+
+@media (max-width: 480px) {
+  .market-table__scroll {
+    --w-symbol: 116px;
+    --w-company: 92px;
+    --w-ltp: 104px;
+  }
+}
+
+@media (max-width: 400px) {
+  .market-table__scroll {
+    --w-symbol: 102px;
+    --w-company: 80px;
+    --w-ltp: 94px;
+  }
+
+  .market-table th,
+  .market-table td {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "market-watch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-Time Market Watch - React (Vite) + NestJS + WebSockets",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "load-test": "npm --prefix backend run load-test --"
+  }
+}
