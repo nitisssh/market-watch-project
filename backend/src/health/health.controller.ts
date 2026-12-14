@@ -1,8 +1,12 @@
-import { Controller, Get, Inject } from '@nestjs/common';
+import { Controller, Get, Inject, Req } from '@nestjs/common';
+import type { Request } from 'express';
+import { clientIp } from '../common/rate-limit/client-ip';
+import { SkipRateLimit } from '../common/rate-limit/http-rate-limit.guard';
 import { APP_CONFIG, AppConfig } from '../config/app.config';
 import { StockCatalog } from '../market/domain/stock-catalog';
 import { SubscriptionRegistry } from '../market/realtime/subscription-registry';
 
+@SkipRateLimit()
 @Controller({ path: 'health', version: '1' })
 export class HealthController {
   constructor(
@@ -12,7 +16,7 @@ export class HealthController {
   ) {}
 
   @Get()
-  check() {
+  check(@Req() req: Request) {
     const memory = process.memoryUsage();
     return {
       status: 'ok',
@@ -21,6 +25,10 @@ export class HealthController {
       simulator: this.config.simulatorEnabled,
       stocks: this.catalog.all().length,
       tickIntervalMs: this.config.tickIntervalMs,
+      rateLimit: this.config.rateLimitEnabled,
+      // The address this request is rate limited by. After deploying behind a
+      // proxy it must be your own public IP; if not, adjust TRUSTED_PROXY_HOPS.
+      clientIp: clientIp(req, this.config.trustedProxyHops),
       connections: this.registry.clientCount,
       subscriptions: this.registry.subscriptionCount,
       watchedSymbols: this.registry.watchedSymbolCount,

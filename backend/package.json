@@ -8,7 +8,8 @@
     "start": "node dist/main.js",
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main.js",
-    "load-test": "nest build && node dist/tools/load-test.js"
+    "load-test": "nest build && node dist/tools/load-test.js",
+    "rate-limit-test": "nest build && node dist/tools/rate-limit-test.js"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.4",

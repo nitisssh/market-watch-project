@@ -35,4 +35,4 @@ export type ServerMessage =
   | { event: 'snapshot'; data: { ts: number; quotes: Quote[]; rejected: string[] } }
   | { event: 'tick'; data: { ts: number; quotes: QuoteDelta[] } }
   | { event: 'unsubscribed'; data: { symbols: string[] } }
-  | { event: 'error'; data: { code: string; message: string } };
+  | { event: 'error'; data: { code: string; message: string; retryAfterMs?: number } };

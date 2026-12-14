@@ -8,6 +8,7 @@
     "dev:backend": "npm --prefix backend run start:dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
-    "load-test": "npm --prefix backend run load-test --"
+    "load-test": "npm --prefix backend run load-test --",
+    "rate-limit-test": "npm --prefix backend run rate-limit-test --"
   }
 }

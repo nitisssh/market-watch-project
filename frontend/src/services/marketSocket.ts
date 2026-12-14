@@ -106,6 +106,10 @@ export class MarketSocket {
         break;
       case 'error':
         console.warn(`[market] ${message.data.code}: ${message.data.message}`);
+        // The server dropped one of our subscribe/unsubscribe frames, so its
+        // view of this connection no longer matches `acknowledged`. Reconnecting
+        // (with backoff) starts from a clean slate and re-sends the full set.
+        if (message.data.code === 'RATE_LIMITED') this.ws?.close();
         break;
       default:
         break;

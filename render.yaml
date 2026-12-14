@@ -1,0 +1,18 @@
+# Render Blueprint: New > Blueprint > select this repository.
+services:
+  - type: web
+    name: market-watch-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    # --include=dev: the Nest CLI and TypeScript are devDependencies needed to build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/main.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Cloudflare + Render's own proxy sit in front of the service. Confirm with
+      # GET /api/v1/health: "clientIp" must be your own public IP.
+      - key: TRUSTED_PROXY_HOPS
+        value: "2"

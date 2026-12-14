@@ -11,6 +11,23 @@ export interface AppConfig {
   maxConnections: number;
   maxBufferedBytes: number;
   heartbeatIntervalMs: number;
+  /** Master switch for every limit below. */
+  rateLimitEnabled: boolean;
+  /** Reverse proxies in front of this server (0 = none); see clientIp(). */
+  trustedProxyHops: number;
+  /** REST: requests allowed per IP per window. */
+  httpRateLimit: number;
+  httpRateWindowMs: number;
+  /** WebSocket: frames a connection may send in a burst / sustained per second. */
+  wsMessageBurst: number;
+  wsMessagesPerSecond: number;
+  /** WebSocket: rejected frames tolerated before the connection is closed. */
+  wsMaxViolations: number;
+  /** WebSocket: new connections allowed per IP per window. */
+  wsConnectLimit: number;
+  wsConnectWindowMs: number;
+  /** WebSocket: simultaneous connections per IP (0 = unlimited). */
+  maxConnectionsPerIp: number;
   redisUrl?: string;
 }
 
@@ -44,6 +61,16 @@ export function loadConfig(): AppConfig {
     maxConnections: Math.floor(num('MAX_CONNECTIONS', 0, 0, 10_000_000)),
     maxBufferedBytes: Math.floor(num('MAX_BUFFERED_BYTES', 1_048_576, 1024, 1_073_741_824)),
     heartbeatIntervalMs: Math.floor(num('HEARTBEAT_INTERVAL_MS', 30_000, 1000, 3_600_000)),
+    rateLimitEnabled: bool('RATE_LIMIT_ENABLED', true),
+    trustedProxyHops: Math.floor(num('TRUSTED_PROXY_HOPS', 0, 0, 10)),
+    httpRateLimit: Math.floor(num('HTTP_RATE_LIMIT', 120, 1, 1_000_000)),
+    httpRateWindowMs: Math.floor(num('HTTP_RATE_WINDOW_MS', 60_000, 1000, 3_600_000)),
+    wsMessageBurst: Math.floor(num('WS_MESSAGE_BURST', 20, 1, 100_000)),
+    wsMessagesPerSecond: num('WS_MESSAGES_PER_SECOND', 10, 0.1, 100_000),
+    wsMaxViolations: Math.floor(num('WS_MAX_VIOLATIONS', 50, 1, 1_000_000)),
+    wsConnectLimit: Math.floor(num('WS_CONNECT_LIMIT', 200, 1, 1_000_000)),
+    wsConnectWindowMs: Math.floor(num('WS_CONNECT_WINDOW_MS', 10_000, 1000, 3_600_000)),
+    maxConnectionsPerIp: Math.floor(num('MAX_CONNECTIONS_PER_IP', 200, 0, 10_000_000)),
     redisUrl: process.env.REDIS_URL?.trim() || undefined,
   };
 }

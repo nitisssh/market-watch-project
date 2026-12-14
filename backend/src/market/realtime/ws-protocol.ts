@@ -9,6 +9,15 @@ export const ServerEvent = {
   Error: 'error',
 } as const;
 
+export const ErrorCode = {
+  BadRequest: 'BAD_REQUEST',
+  NotConnected: 'NOT_CONNECTED',
+  RateLimited: 'RATE_LIMITED',
+} as const;
+
+/** Close code 1008 = policy violation (RFC 6455); used for every limit. */
+export const CLOSE_POLICY_VIOLATION = 1008;
+
 export interface Envelope<E extends string, D> {
   event: E;
   data: D;
@@ -17,7 +26,7 @@ export interface Envelope<E extends string, D> {
 export type SnapshotMessage = Envelope<'snapshot', { ts: number; quotes: Quote[]; rejected: string[] }>;
 export type TickMessage = Envelope<'tick', { ts: number; quotes: QuoteDelta[] }>;
 export type UnsubscribedMessage = Envelope<'unsubscribed', { symbols: string[] }>;
-export type ErrorMessage = Envelope<'error', { code: string; message: string }>;
+export type ErrorMessage = Envelope<'error', { code: string; message: string; retryAfterMs?: number }>;
 
 const MAX_SYMBOLS_PER_MESSAGE = 5000;
 
